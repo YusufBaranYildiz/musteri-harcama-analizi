@@ -1,30 +1,40 @@
-# 01 · Pandas ile Veri Analizi
+# Müşteri Harcama Analizi
 
-Bu ödev, farklı biçimlerdeki tablo dosyalarını Pandas ile okuyup birbirine bağlayarak anlamlı bir iş sorusuna yanıt üretmeye odaklanıyor. Amaç, ayrı müşteri ve satın alma kayıtlarını ortak anahtarlar üzerinden birleştirmek ve en yüksek harcamayı yapan müşteriyi bulmak.
+Farklı dosya biçimlerindeki müşteri kayıtlarını Pandas ile okuyup satın alma günlüğüyle birleştiren bir veri hazırlama ve keşifsel analiz projesi. Proje, müşterileri ortak anahtarlar üzerinden eşleştirir, satın alma yapmayan kayıtları ayıklar ve en yüksek harcamayı yapan müşteriyi ürünleriyle birlikte bulur.
 
-## Bu çalışmada uygulananlar
+## Öne Çıkanlar
 
-- CSV, `.table` ve sabit genişlikli metin dosyalarını veri çerçevesine dönüştürme
-- Satır ve sütun seçimi, dilimleme, koşullu filtreleme ve yeni sütun üretme
-- `client_list`, `customer_id_list` ve `purchase_log` tablolarını birleştirme
-- `groupby` ile müşteri bazında toplam harcamayı hesaplama
-- En yüksek harcamaya sahip müşteriyi bulup sonucu CSV ve pickle olarak dışa aktarma
+- CSV, tablo ve metin biçimindeki müşteri listelerini Pandas ile okuma
+- Satır ve sütun dilimleme, koşullu filtreleme ve metin değerlerini standartlaştırma
+- Müşteri, kimlik ve satın alma tablolarını `merge` ile birleştirme
+- `groupby` ile müşteri bazında toplam harcamayı hesaplama ve en yüksek harcamalı müşterinin ürünlerini çıkarma
+- Birleştirilmiş satış tablosunu CSV ve pickle biçiminde dışa aktarma
 
 ## Dosyalar
 
 | Dosya | Açıklama |
 | --- | --- |
-| [Data Analysis with Pandas.ipynb](Data%20Analysis%20with%20Pandas/Data%20Analysis%20with%20Pandas.ipynb) | Veri okuma, dilimleme, filtreleme, birleştirme ve gruplama alıştırmalarının tamamı |
+| [musteri-harcama-analizi.ipynb](musteri-harcama-analizi.ipynb) | Veri okuma, dilimleme, filtreleme, birleştirme ve harcama özetinin tamamı |
 
-## Veri seti
+## Veri Seti
 
-Notebook içinde `client_list.csv`, `client_list.table`, `client_list.txt`, `client_list_practice.csv`, `customer_id_list.csv` ve `purchase_log.csv` dosyaları kullanılıyor. Küçük alıştırma verileri de dahil olmak üzere veri setleri depoya eklenmedi. Notebooku yeniden çalıştırmak için bu dosyaları aynı adlarla depo köküne koymak yeterli.
+Notebook aşağıdaki dosyaların depo kökünde bulunmasını bekler.
 
-## Çalıştırma
+| Dosya | Kullanımı |
+| --- | --- |
+| `client_list.csv` | Virgülle ayrılmış müşteri listesi |
+| `client_list.table` | Alternatif tablo biçimindeki müşteri listesi |
+| `client_list.txt` | Metin biçimindeki müşteri listesi |
+| `customer_id_list.csv` | Müşteri kimlik eşleştirmeleri |
+| `purchase_log.csv` | Satın alma kayıtları |
+
+Veri setleri depoya eklenmedi. Notebook çalıştırıldığında `df_out.csv` ve `df_out.p` dosyaları yeniden üretilir ve sürüm kontrolüne dahil edilmez.
+
+## Kurulum ve Çalıştırma
 
 ```powershell
 python -m pip install pandas jupyter
 jupyter notebook
 ```
 
-Ardından notebooku açıp hücreleri sırasıyla çalıştırabilir veya GitHub üzerindeki kayıtlı çıktıları inceleyebilirsiniz.
+Ardından `musteri-harcama-analizi.ipynb` dosyasını açıp hücreleri sırasıyla çalıştırabilir veya GitHub üzerindeki kayıtlı çıktıları inceleyebilirsiniz.
